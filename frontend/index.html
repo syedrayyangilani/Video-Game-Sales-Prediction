@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameScope | Global Sales Predictor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand"><span class="mark">GS</span><div><b>GAMESCOPE</b><small>GLOBAL SALES INTELLIGENCE</small></div></div><span class="status"><i></i> LOCAL MODEL</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">MACHINE LEARNING · REGRESSION</p><h1>Estimate a game's<br><em>global sales.</em></h1><p class="sub">Predict historical worldwide sales from release metadata. Results are estimates in millions of units.</p></section>
+    <section class="panel">
+      <div class="panel-head"><div><span class="step">01 / INPUT</span><h2>Game information</h2></div><span class="tag">4 FEATURES</span></div>
+      <form id="predict-form">
+        <div class="fields">
+          <label>Game title <span class="optional">(optional · display only)</span><input id="game-name" type="text" maxlength="120" placeholder="e.g. A new adventure game"></label>
+          <label>Platform<input id="platform" list="platforms" maxlength="30" placeholder="e.g. PS5, PC, Switch" required><datalist id="platforms"></datalist></label>
+          <label>Release year<input id="year" type="number" min="1970" max="2035" step="1" placeholder="e.g. 2026"></label>
+          <label>Genre<input id="genre" list="genres" maxlength="50" placeholder="e.g. RPG, Action" required><datalist id="genres"></datalist></label>
+          <label>Publisher<input id="publisher" list="publishers" maxlength="120" placeholder="e.g. Nintendo, New Studio" required><datalist id="publishers"></datalist></label>
+        </div>
+        <button id="submit" type="submit">GENERATE ESTIMATE <span>↗</span></button>
+      </form>
+      <div id="error" class="error" hidden></div>
+      <div id="result" class="result" hidden><div><span class="step">MODEL ESTIMATE</span><div class="number" id="number">—</div><div class="unit">MILLION UNITS</div></div><div class="result-side"><span class="check">✓</span><p>Prediction generated</p><small id="model-name"></small></div></div>
+      <p class="disclaimer">You can enter a new or unseen game and even a new category. The model uses platform, year, genre and publisher; the title is not a model feature. Unseen categories are accepted but may reduce reliability. Historical-data estimates are not guaranteed future sales.</p>
+    </section>
+    <section class="metrics" id="metrics"><div class="metric"><small>SELECTED MODEL</small><b id="m-model">Loading…</b></div><div class="metric"><small>TEST RMSE</small><b id="m-rmse">—</b></div><div class="metric"><small>TEST R²</small><b id="m-r2">—</b></div></section>
+  </main>
+  <footer><span>GAMESCOPE / ACADEMIC ML PROJECT</span><span>RUNNING LOCALLY · CPU FRIENDLY</span></footer>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
